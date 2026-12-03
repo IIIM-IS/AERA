@@ -87,33 +87,7 @@
 #define tcp_io_device_h
 
 #include "../../../r_exec/mem.h"
-
-#ifndef ENABLE_PROTOBUF
-
-namespace tcp_io_device {
-
-  template<class O, class S> class TcpIoDevice :
-    public r_exec::MemExec<O, S> {
-
-  public:
-
-    TcpIoDevice();
-    TcpIoDevice(int number_of_servers, int number_of_clients, std::vector<std::pair<std::string, std::string> > server_configurations, std::vector<std::string> client_configurations);
-    ~TcpIoDevice();
-
-    /**
-    * Initialize the TCP connection and wait for a client to connect to it.
-    * \param port the port in which the TCP/IP connection should be communicating with the environment simulation.
-    */
-    int initTCP();
-  };
-}
-
-#else
-
-#pragma comment (lib, "Ws2_32.lib")
-
-#define PROTOBUF_USE_DLLS
+#include "tcp_io_device_factory.h"
 
 #include <map>
 #include <string>
@@ -287,7 +261,5 @@ namespace tcp_io_device {
     void sendMessage(std::unique_ptr<TCPMessage> msg);
   };
 } // namespace tcp_io_device
-
-#endif // !ENABLE_PROTOBUF
 
 #endif

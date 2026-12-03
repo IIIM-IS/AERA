@@ -85,7 +85,7 @@
 //_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/
 
 #include "../r_comp/decompiler.h"
-#include "IODevices/TCP/tcp_io_device.h"
+#include "IODevices/TCP/tcp_io_device_factory.h"
 #include "IODevices/video_screen/video_screen_io_device.h"
 #include "../usr_operators/usr_operators.h"
 #include "test_mem.h"
@@ -276,6 +276,46 @@ void write_to_file(r_comp::Image *image, std::string &image_path, Decompiler *de
   }
 }
 
+/**
+ * Load the tcp_io_devic DLL and call its CreateTcpIoDevice to create the TcpIoDevice, then call
+ * its initTCP().
+ * \param settings The Settings with get_objects_ and the TCPConfiguration.
+ * \param err If this returns NULL, set this to the error code returned from initTCP(), or 2 if
+ * tcp_io_device.dll can't be loaded.
+ * \return The new TcpIoDevice, or NULL for an error (after printing an error message).
+ */
+static r_exec::_Mem* create_tcp_io_device(const Settings& settings, int& err) {
+#ifdef WINDOWS
+  static core::SharedLibrary* tcp_io_device_library = NULL;
+  if (!tcp_io_device_library) {
+    auto library = new core::SharedLibrary();
+    if (!library->load("tcp_io_device.dll")) {
+      delete library;
+      std::cout << "ERROR: Cannot load tcp_io_device.dll or the protobuf DLLs that it uses. Build the " <<
+        "tcp_io_device project. See AERA/IODevices/TCP/AERA_Protobuf/README.md" << std::endl;
+      err = 2;
+      return NULL;
+    }
+    tcp_io_device_library = library;
+  }
+
+  auto create = (tcp_io_device::CreateTcpIoDeviceFunction)tcp_io_device_library->getFunction("CreateTcpIoDevice");
+  if (!create) {
+    err = 2;
+    return NULL;
+  }
+#else
+  // On other platforms, the TcpIoDevice is linked into the executable.
+  tcp_io_device::CreateTcpIoDeviceFunction create = &CreateTcpIoDevice;
+#endif
+
+  auto mem = create(settings.get_objects_, settings.number_of_servers_, settings.number_of_clients_,
+    &settings.server_configurations_, &settings.client_configurations_, &err);
+  if (!mem)
+    std::cout << "ERROR: Could not connect to a TCP client" << std::endl;
+  return mem;
+}
+
 int32 start_AERA(const char* file_name, const char* decompiled_file_name) {
 
   core::Time::Init(1000);
@@ -340,19 +380,9 @@ int32 start_AERA(const char* file_name, const char* decompiled_file_name) {
     }
     else if (settings.io_device_.compare("tcp_io_device") == 0) {
       int err = 0;
-      if (settings.get_objects_) {
-        mem = new tcp_io_device::TcpIoDevice<r_exec::LObject, r_exec::MemStatic>(settings.number_of_servers_, settings.number_of_clients_, settings.server_configurations_, settings.client_configurations_);
-        err = static_cast<tcp_io_device::TcpIoDevice<r_exec::LObject, r_exec::MemStatic>*>(mem)->initTCP();
-      }
-      else {
-        mem = new tcp_io_device::TcpIoDevice<r_exec::LObject, r_exec::MemVolatile>(settings.number_of_servers_, settings.number_of_clients_, settings.server_configurations_, settings.client_configurations_);
-        err = static_cast<tcp_io_device::TcpIoDevice<r_exec::LObject, r_exec::MemVolatile>*>(mem)->initTCP();
-      }
-      if (err != 0) {
-        cout << "ERROR: Could not connect to a TCP client" << endl;
-        delete mem;
+      mem = create_tcp_io_device(settings, err);
+      if (!mem)
         return err;
-      }
     }
     else if (settings.io_device_.compare("video_screen") == 0) {
       if (settings.get_objects_)
@@ -552,21 +582,10 @@ AERA_interface::AERA_interface(const char* file_name, const char* decompiled_fil
         mem_ = new TestMem<r_exec::LObject, r_exec::MemVolatile>();
     }
     else if (settings_->io_device_.compare("tcp_io_device") == 0) {
-      string port = "8080";
       int err = 0;
-      if (settings_->get_objects_) {
-        mem_ = new tcp_io_device::TcpIoDevice<r_exec::LObject, r_exec::MemStatic>(settings_->number_of_servers_, settings_->number_of_clients_, settings_->server_configurations_, settings_->client_configurations_);
-        err = static_cast<tcp_io_device::TcpIoDevice<r_exec::LObject, r_exec::MemStatic>*>(mem_)->initTCP();
-      }
-      else {
-        mem_ = new tcp_io_device::TcpIoDevice<r_exec::LObject, r_exec::MemVolatile>(settings_->number_of_servers_, settings_->number_of_clients_, settings_->server_configurations_, settings_->client_configurations_);
-        err = static_cast<tcp_io_device::TcpIoDevice<r_exec::LObject, r_exec::MemVolatile>*>(mem_)->initTCP();
-      }
-      if (err != 0) {
-        cout << "ERROR: Could not connect to a TCP client" << endl;
-        delete mem_;
+      mem_ = create_tcp_io_device(*settings_, err);
+      if (!mem_)
         throw err;
-      }
     }
     else if (settings_->io_device_.compare("video_screen") == 0) {
       if (settings_->get_objects_)

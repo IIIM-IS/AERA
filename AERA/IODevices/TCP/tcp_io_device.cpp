@@ -90,32 +90,6 @@ using namespace std::chrono;
 using namespace r_code;
 using namespace r_exec;
 
-
-#ifndef ENABLE_PROTOBUF
-namespace tcp_io_device {
-  template<class O, class S> TcpIoDevice<O, S>::TcpIoDevice() : MemExec<O, S>()
-  {
-    cout << "\n> ERROR: Trying to use the TcpIoDevice without setting ENABLE_PROTOBUF flag in the beginning of main.cpp" << endl;
-  }
-  template<class O, class S> TcpIoDevice<O, S>::TcpIoDevice(int number_of_servers, int number_of_clients, std::vector<std::pair<std::string, std::string> > server_configurations, std::vector<std::string> client_configurations) : MemExec<O, S>()
-  {
-    cout << "\n> ERROR: Trying to use the TcpIoDevice without setting ENABLE_PROTOBUF flag in the beginning of main.cpp" << endl;
-  }
-
-  template<class O, class S>
-  TcpIoDevice<O, S>::~TcpIoDevice() {}
-
-  template<class O, class S>
-  int TcpIoDevice<O, S>::initTCP()
-  {
-    return 1;
-  }
-
-  template class TcpIoDevice<r_exec::LObject, r_exec::MemStatic>;
-  template class TcpIoDevice<r_exec::LObject, r_exec::MemVolatile>;
-}
-#else
-
 #include "AERA_Protobuf/utils.h"
 #include "AERA_Protobuf/tcp_data_message.pb.h"
 
@@ -718,4 +692,28 @@ namespace tcp_io_device {
 
 } // namespace tcp_io_device
 
-#endif // !ENABLE_PROTOBUF
+r_exec::_Mem* CreateTcpIoDevice(
+  bool get_objects, int number_of_servers, int number_of_clients,
+  const std::vector<std::pair<std::string, std::string> >* server_configurations,
+  const std::vector<std::string>* client_configurations, int* err)
+{
+  r_exec::_Mem* mem;
+  if (get_objects) {
+    auto device = new tcp_io_device::TcpIoDevice<r_exec::LObject, r_exec::MemStatic>(
+      number_of_servers, number_of_clients, *server_configurations, *client_configurations);
+    *err = device->initTCP();
+    mem = device;
+  }
+  else {
+    auto device = new tcp_io_device::TcpIoDevice<r_exec::LObject, r_exec::MemVolatile>(
+      number_of_servers, number_of_clients, *server_configurations, *client_configurations);
+    *err = device->initTCP();
+    mem = device;
+  }
+
+  if (*err != 0) {
+    delete mem;
+    return NULL;
+  }
+  return mem;
+}
