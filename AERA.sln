@@ -120,13 +120,10 @@ Global
 		{DB224593-5A14-4BC2-915D-07CA3462B13A}.Release|Win32.ActiveCfg = Release|Win32
 		{DB224593-5A14-4BC2-915D-07CA3462B13A}.Release|x64.ActiveCfg = Release|x64
 		{6BE274A0-EDC9-44A6-BA9F-707A56B6F2CA}.Debug|Win32.ActiveCfg = Debug|Win32
-		{6BE274A0-EDC9-44A6-BA9F-707A56B6F2CA}.Debug|Win32.Build.0 = Debug|Win32
 		{6BE274A0-EDC9-44A6-BA9F-707A56B6F2CA}.Debug|x64.ActiveCfg = Debug|Win32
 		{6BE274A0-EDC9-44A6-BA9F-707A56B6F2CA}.DebugVisualizer|Win32.ActiveCfg = DebugVisualizer|Win32
-		{6BE274A0-EDC9-44A6-BA9F-707A56B6F2CA}.DebugVisualizer|Win32.Build.0 = DebugVisualizer|Win32
 		{6BE274A0-EDC9-44A6-BA9F-707A56B6F2CA}.DebugVisualizer|x64.ActiveCfg = DebugVisualizer|Win32
 		{6BE274A0-EDC9-44A6-BA9F-707A56B6F2CA}.Release|Win32.ActiveCfg = Release|Win32
-		{6BE274A0-EDC9-44A6-BA9F-707A56B6F2CA}.Release|Win32.Build.0 = Release|Win32
 		{6BE274A0-EDC9-44A6-BA9F-707A56B6F2CA}.Release|x64.ActiveCfg = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
