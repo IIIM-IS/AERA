@@ -1312,8 +1312,17 @@ DONE. Fix Arash's analogy example in Webots. https://github.com/IIIM-IS/AERA/com
 2026-07-16
 * DONE. Make PR so that Max's AERA_tests doesn't change core AERA code https://github.com/shmax13/AERA_tests/pull/1
 
+2026-07-23
+* DONE. Merge Max's AERA tests PR https://github.com/IIIM-IS/AERA/pull/300
+
+2026-08-06
+* DONE. Review Federico's PR https://github.com/IIIM-IS/AERA/pull/301
+
+2026-12-04
+* DONE: Merge request to dynamically load libprotobuf.dll https://github.com/IIIM-IS/AERA/pull/302
+
 next meeting
-* Visualizer: Dynamically load protobuf.dll
+* Make Visualizer dynamically load libprotobuf.dll
 * Open issues from Leonard
   * Is allowed_shared_timing_vars still necessary? https://github.com/IIIM-IS/AERA/pull/110#issuecomment-1734308936
   * Standardization of ready command https://github.com/IIIM-IS/AERA/issues/155
