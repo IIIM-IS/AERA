@@ -45,6 +45,9 @@ In the Solution Configurations drop-down, make sure you select Release (unless y
 
 In the Solution Options drop-down, make sure you select Win32.
 
+If you want to use TCP communication, see AERA/IODevices/TCP/AERA_Protobuf/README.md to install. In the
+AERA Solution Configuration Manager, check the box to build tcp_io_device .
+
 On the Build menu, click Build Solution. (Don't worry about all the compiler warnings.)
 
 Run

@@ -69,9 +69,6 @@
     <IntDir>$(Configuration)\</IntDir>
     <LinkIncremental>true</LinkIncremental>
   </PropertyGroup>
-  <PropertyGroup Label="Vcpkg" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
-    <VcpkgConfiguration>Debug</VcpkgConfiguration>
-  </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
       <Optimization>Disabled</Optimization>
@@ -143,19 +140,12 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="AERA_main.cpp" />
-    <ClCompile Include="IODevices\TCP\AERA_Protobuf\tcp_connection.cpp" />
-    <ClCompile Include="IODevices\TCP\AERA_Protobuf\tcp_data_message.pb.cc" />
-    <ClCompile Include="IODevices\TCP\tcp_io_device.cpp" />
     <ClCompile Include="IODevices\video_screen\video_screen.cpp" />
     <ClCompile Include="IODevices\video_screen\video_screen_io_device.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="test_mem.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="IODevices\TCP\AERA_Protobuf\tcp_connection.h" />
-    <ClInclude Include="IODevices\TCP\AERA_Protobuf\tcp_data_message.pb.h" />
-    <ClInclude Include="IODevices\TCP\AERA_Protobuf\utils.h" />
-    <ClInclude Include="IODevices\TCP\tcp_io_device.h" />
     <ClInclude Include="IODevices\video_screen\video_screen.h" />
     <ClInclude Include="IODevices\video_screen\video_screen_io_device.h" />
     <ClInclude Include="main.h" />
@@ -187,6 +177,11 @@
       <Project>{3de12b3f-d45e-46e1-b501-e294009ad4b9}</Project>
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
     </ProjectReference>
+    <ProjectReference Include="IODevices\TCP\tcp_io_device.vcxproj">
+      <Project>{6be274a0-edc9-44a6-ba9f-707a56b6f2ca}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="Correlator.Data.Generation\motor.babbling.replicode" />
@@ -197,8 +192,6 @@
     <None Include="Demo1\std.replicode" />
     <None Include="Demo1\test.1.replicode" />
     <None Include="Demo1\user.classes.replicode" />
-    <None Include="IODevices\TCP\AERA_Protobuf\README.md" />
-    <None Include="IODevices\TCP\AERA_Protobuf\tcp_data_message.proto" />
     <None Include="replicode_v1.1\helgi.replicode" />
     <None Include="replicode_v1.1\rgrp.user.classes.replicode" />
     <None Include="replicode_v1.1\std.replicode" />

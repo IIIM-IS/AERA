@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="tcp_io_device.cpp" />
+    <ClCompile Include="AERA_Protobuf\tcp_connection.cpp">
+      <Filter>AERA_Protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="AERA_Protobuf\tcp_data_message.pb.cc">
+      <Filter>AERA_Protobuf</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="tcp_io_device.h" />
+    <ClInclude Include="tcp_io_device_factory.h" />
+    <ClInclude Include="AERA_Protobuf\tcp_connection.h">
+      <Filter>AERA_Protobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="AERA_Protobuf\tcp_data_message.pb.h">
+      <Filter>AERA_Protobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="AERA_Protobuf\utils.h">
+      <Filter>AERA_Protobuf</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="AERA_Protobuf\README.md">
+      <Filter>AERA_Protobuf</Filter>
+    </None>
+    <None Include="AERA_Protobuf\tcp_data_message.proto">
+      <Filter>AERA_Protobuf</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="AERA_Protobuf">
+      <UniqueIdentifier>{ab8a738d-b223-4b0b-88d1-3b1c050342f2}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
